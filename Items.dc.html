@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seller Hub – My items</title>
+<script src="./dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#1E5B47}a:hover{color:#123B2E}
+input,button{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #161616; background: #F6F4EF; min-height: 100vh">
+  <header style="background: #161616; color: #FFFFFF">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: space-between">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-weight: 700; font-size: 18px; letter-spacing: 0.04em">SELLER HUB</span>
+        <span style="font-size: 12px; color: #BDB8AE">Concept mockup · not affiliated with The RealReal</span>
+      </div>
+      <nav aria-label="Seller dashboard" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="Main.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Price check</a>
+        <a href="Items.dc.html" style="color: #161616; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 6px">My items</a>
+        <a href="Balance.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Balance</a>
+        <a href="Support.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Agreements &amp; support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div>
+      <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B47">Consignment · 8 items</p>
+      <h1 style="margin: 0 0 10px; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">My items</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5B55; max-width: 720px">Follow each item from pickup to payout. When we propose a price, you decide before it goes live. Declining a proposed price is always free.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 200px; background: #FFF4E5; border: 1px solid #F0D2A8; border-radius: 10px; padding: 16px 18px">
+        <p style="margin: 0; font-size: 13px; color: #6B3A06">Needs your decision</p>
+        <p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{pendingCount}}</p>
+      </div>
+      <div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 16px 18px">
+        <p style="margin: 0; font-size: 13px; color: #5E5B55">Listed</p>
+        <p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">0</p>
+      </div>
+      <div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 16px 18px">
+        <p style="margin: 0; font-size: 13px; color: #5E5B55">Sold</p>
+        <p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">2</p>
+      </div>
+      <div style="flex: 1 1 200px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 16px 18px">
+        <p style="margin: 0; font-size: 13px; color: #5E5B55">Earned so far</p>
+        <p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #1E5B47">$337.70</p>
+      </div>
+    </div>
+
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+      <article style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+          <div>
+            <h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 700">{{it.name}}</h2>
+            <p style="margin: 0; font-size: 13px; color: #5E5B55">{{it.meta}}</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <sc-if value="{{it.isPending}}" hint-placeholder-val="{{ true }}">
+              <a href="#decide-{{it.id}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: #A3470A; color: #FFFFFF; text-decoration: none; border-radius: 6px; font-size: 15px; font-weight: 700">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Respond by {{it.deadline}}
+                <span style="font-weight: 500; font-size: 13px">· {{it.left}}</span>
+              </a>
+              <button type="button" onClick="{{it.remToggle}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; background: #FFFFFF; color: #161616; border: 1px solid #161616; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg>
+                {{it.remBtn}}
+              </button>
+            </sc-if>
+            <span style="{{it.badgeStyle}}">{{it.status}}</span>
+          </div>
+        </div>
+
+        <sc-if value="{{it.remOpen}}" hint-placeholder-val="{{ false }}">
+          <div style="background: #F1F4FB; border: 1px solid #CBD6EE; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+            <p style="margin: 0; font-size: 15px; font-weight: 700; color: #1D3A6B">Add a reminder to your calendar</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px">
+              <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 12px; font-weight: 600; color: #3F4F6B">Remind me</span>
+                  <div role="group" aria-label="Remind me" style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{it.remOpts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.selected}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 12px; font-weight: 600; color: #3F4F6B">Calendar</span>
+                  <div role="group" aria-label="Calendar" style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{it.calOpts}}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.selected}}" style="{{o.style}}">{{o.label}}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+              <div style="flex: 1 1 320px; background: #FFFFFF; border: 1px solid #CBD6EE; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3F4F6B">Event preview</span>
+                <p style="margin: 0; font-size: 15px; font-weight: 700">{{it.remTitle}}</p>
+                <p style="margin: 0; font-size: 13px; color: #161616">{{it.remWhenStr}} · 30 min · {{it.remCal}}</p>
+                <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5E5B55">{{it.remDetails}}</p>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <button type="button" onClick="{{it.remSave}}" style="height: 44px; padding: 0 18px; background: #1D3A6B; color: #FFFFFF; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Add to {{it.remCal}}</button>
+              <button type="button" onClick="{{it.remToggle}}" style="height: 44px; padding: 0 16px; background: transparent; color: #161616; border: 1px solid #C9C3B6; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{it.remShowSet}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: #F1F4FB; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #1D3A6B">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span><strong>Reminder set</strong> in {{it.remCal}} for {{it.remWhenStr}}: “{{it.remTitle}}”</span>
+          </div>
+        </sc-if>
+
+        <ol aria-label="Progress" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{it.steps}}" as="s" hint-placeholder-count="6">
+            <li style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 6px">
+              <span style="{{s.bar}}"></span>
+              <span style="{{s.text}}">{{s.label}}</span>
+              <span style="font-size: 11px; color: #5E5B55">{{s.date}}</span>
+            </li>
+          </sc-for>
+        </ol>
+
+        <sc-if value="{{it.isPending}}" hint-placeholder-val="{{ false }}">
+          <div id="decide-{{it.id}}" style="display: flex; flex-wrap: wrap; gap: 20px; background: #F6F4EF; border-radius: 8px; padding: 18px">
+            <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+              <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5B55">Proposed list price</p>
+              <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+                <span style="font-size: 32px; font-weight: 700">{{it.proposed}}</span>
+                <sc-if value="{{it.hasEstimate}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #5E5B55">{{it.estimateText}}</span></sc-if>
+              </div>
+              <sc-if value="{{it.hasGap}}" hint-placeholder-val="{{ true }}">
+                <p style="{{it.gapStyle}}">{{it.gapText}}</p>
+              </sc-if>
+              <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5E5B55"><strong style="color: #161616">Why this price:</strong> {{it.why}}</p>
+              <p style="margin: 0; font-size: 13px; color: #5E5B55">Est. payout at this price: <strong style="color: #161616">{{it.payout}}</strong> · Respond by {{it.deadline}}</p>
+            </div>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
+              <button type="button" onClick="{{it.accept}}" style="height: 44px; background: #1E5B47; color: #FFFFFF; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Approve and list</button>
+              <button type="button" onClick="{{it.decline}}" style="height: 44px; background: transparent; color: #A3470A; border: 1px solid #A3470A; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Decline and return for free</button>
+              <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5E5B55">We set the listing price. No return request fee or shipping when you decline a price before the item is listed.</p>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{it.hasOutcome}}" hint-placeholder-val="{{ false }}">
+          <div style="{{it.outcomeStyle}}">{{it.outcome}}</div>
+        </sc-if>
+
+        <sc-if value="{{it.isSold}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; border-top: 1px solid #E2DED5; padding-top: 14px">
+            <span style="color: #5E5B55">Approved list price <strong style="color: #161616">{{it.listed}}</strong></span>
+            <span style="color: #5E5B55">Markdown <strong style="color: #A3470A">{{it.markdown}}</strong></span>
+            <span style="color: #5E5B55">Sold for <strong style="color: #161616">{{it.sold}}</strong></span>
+            <span style="color: #5E5B55">Earnings rate <strong style="color: #161616">{{it.rate}}</strong></span>
+            <span style="color: #5E5B55">Your payout <strong style="color: #1E5B47">{{it.payout}}</strong></span>
+            <a href="Balance.dc.html" style="font-weight: 600">View in Balance →</a>
+          </div>
+        </sc-if>
+      </article>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { decisions: {}, rem: { rta: { set: true, when: '1d', cal: 'Google Calendar' } } };
+  }
+  renderVals() {
+    const LABELS = ['Picked up', 'Authenticated', 'Price proposed', 'Listed', 'Sold', 'Paid'];
+    const D = this.state.decisions;
+    const badge = (bg, fg) => 'font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: ' + bg + '; color: ' + fg;
+    const base = [
+      { id: 'luis', name: 'Alemais Luis Shirt', meta: 'Pristine · Retail $795 · Picked up at in-home appointment', stage: 2, dates: ['Oct 2', 'Oct 9', 'Dec 11', '', '', ''], pending: true, proposed: '$335.00', estimate: '$358.00', gapText: '6% below your estimate, within the typical range.', gapWarn: false, why: '9 similar Alemais shirts sold in the last 90 days for $290–$410.', payout: '$201.00', deadline: 'Dec 14, 5 pm', due: '2026-12-14T17:00', left: '3 days left' },
+      { id: 'rta', name: 'RtA suede jacket', meta: 'Pristine · Retail $1,195 · Picked up at in-home appointment', stage: 2, dates: ['Oct 2', 'Oct 9', 'Dec 11', '', '', ''], pending: true, proposed: '$142.00', estimate: '', gapText: '', gapWarn: false, why: 'Only 3 comparable RtA outerwear sales in the last 90 days, all under $180.', payout: '$42.60', deadline: 'Dec 14, 12 pm', due: '2026-12-14T12:00', left: '3 days left' },
+      { id: 'sizzle', name: 'Alemais Sizzle Dress', meta: 'Pristine · Retail $735', stage: 4, dates: ['Oct 2', 'Oct 9', 'Oct 11', 'Oct 13', 'Nov 28', ''], sold: true, listed: '$295.00', markdown: '20% (Nov 28 sale)', soldAmt: '$236.00', rate: '55%', payout: '$129.80', status: 'Sold · payout pending' },
+      { id: 'emme', name: 'Emme Parsons Laurie Sandals', meta: 'Pristine · Retail $595', stage: 5, dates: ['Oct 2', 'Oct 9', 'Oct 11', 'Oct 13', 'Nov 3', 'Nov 18'], sold: true, listed: '$495.00', markdown: '30% (Nov 1 sale)', soldAmt: '$346.50', rate: '60%', payout: '$207.90', status: 'Paid' }
+    ];
+    let pendingCount = 0;
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmt = (t) => { const h = t.getHours(), m = t.getMinutes(); return MON[t.getMonth()] + ' ' + t.getDate() + ', ' + ((h % 12) || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); };
+    const pill = (on) => 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #1D3A6B; color: #FFFFFF; border: 1px solid #1D3A6B' : 'background: #FFFFFF; color: #161616; border: 1px solid #C9C3B6');
+    const WHEN = [{ k: '1d', label: '1 day before' }, { k: 'am', label: 'Morning of (9 am)' }, { k: '3h', label: '3 hours before' }];
+    const CALS = ['Google Calendar', 'Apple Calendar', 'Outlook'];
+    const items = base.map((b) => {
+      const d = D[b.id];
+      const r = Object.assign({ open: false, set: false, when: '1d', cal: 'Google Calendar' }, this.state.rem[b.id] || {});
+      const setR = (p) => this.setState({ rem: Object.assign({}, this.state.rem, { [b.id]: Object.assign({}, r, p) }) });
+      let remAt = '';
+      if (b.due) {
+        const due = new Date(b.due);
+        const t = new Date(due.getTime());
+        if (r.when === '1d') t.setDate(t.getDate() - 1);
+        if (r.when === '3h') t.setHours(t.getHours() - 3);
+        if (r.when === 'am') t.setHours(9, 0, 0, 0);
+        remAt = fmt(t);
+      }
+      const rem = {
+        remOpen: r.open,
+        remBtn: r.set ? 'Reminder set' : 'Add reminder',
+        remToggle: () => setR({ open: !r.open }),
+        remSave: () => setR({ open: false, set: true }),
+        remWhenStr: remAt,
+        remCal: r.cal,
+        remTitle: 'TRR: approve or decline price for ' + b.name,
+        remDetails: 'Item: ' + b.name + '. Outstanding action: approve or decline the proposed list price of ' + (b.proposed || '') + '. Respond by ' + (b.deadline || '') + '. Open Seller Hub › My items to decide.',
+        remOpts: WHEN.map((w) => ({ label: w.label, selected: w.k === r.when, style: pill(w.k === r.when), pick: () => setR({ when: w.k }) })),
+        calOpts: CALS.map((c) => ({ label: c, selected: c === r.cal, style: pill(c === r.cal), pick: () => setR({ cal: c }) }))
+      };
+      const isPending = !!b.pending && !d;
+      if (isPending) pendingCount += 1;
+      const stage = d === 'accept' ? 3 : b.stage;
+      const steps = LABELS.map((l, i) => ({
+        label: l,
+        date: i === 3 && d === 'accept' ? 'Today' : b.dates[i],
+        bar: 'display: block; height: 6px; border-radius: 3px; background: ' + (i < stage ? '#1E5B47' : i === stage ? (isPending ? '#D98A2B' : '#1E5B47') : '#E2DED5'),
+        text: 'font-size: 12px; font-weight: ' + (i === stage ? '700' : '500') + '; color: ' + (i <= stage ? '#161616' : '#5E5B55')
+      }));
+      let status = b.status || '', badgeStyle = badge('#E6F0EC', '#123B2E'), outcome = '', outcomeStyle = '';
+      if (isPending) { status = 'Your decision needed'; badgeStyle = badge('#FFF4E5', '#6B3A06'); }
+      const okBox = 'background: #E6F0EC; color: #123B2E; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.45';
+      const warnBox = 'background: #FFF4E5; color: #6B3A06; border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.45';
+      if (d === 'accept') { status = 'Approved · listing'; outcome = 'You approved ' + b.proposed + '. The item goes live within 48 hours.'; outcomeStyle = okBox; }
+      if (d === 'decline') { status = 'Returning · no fee'; badgeStyle = badge('#F1EEE8', '#161616'); outcome = 'Declined before listing. We will ship it back at no cost to you: $0 return request fee and $0 shipping.'; outcomeStyle = warnBox; }
+      rem.remOpen = rem.remOpen && isPending;
+      rem.remShowSet = r.set && !r.open && isPending;
+      return {
+        ...rem,
+        id: b.id, left: b.left, _due: isPending ? b.due : '9999', _i: base.indexOf(b),
+        name: b.name, meta: b.meta, steps, status, badgeStyle,
+        isPending, isSold: !!b.sold, hasOutcome: !!outcome, outcome, outcomeStyle,
+        proposed: b.proposed, estimate: b.estimate, gapText: b.gapText,
+        estimateText: b.estimate ? 'Your price check estimate: ' + b.estimate : '',
+        hasEstimate: !!b.estimate,
+        hasGap: !!(b.estimate && b.gapText),
+        gapStyle: 'margin: 0; font-size: 13px; font-weight: 600; color: ' + (b.gapWarn ? '#A3470A' : '#1E5B47'),
+        why: b.why, payout: b.payout, deadline: b.deadline,
+        listed: b.listed, markdown: b.markdown, sold: b.soldAmt, rate: b.rate,
+        accept: () => this.setState({ decisions: Object.assign({}, D, { [b.id]: 'accept' }) }),
+        decline: () => this.setState({ decisions: Object.assign({}, D, { [b.id]: 'decline' }) })
+      };
+    });
+    items.sort((a, b) => (a._due < b._due ? -1 : a._due > b._due ? 1 : a._i - b._i));
+    return { items, pendingCount };
+  }
+}
+</script>
+</body>
+</html>

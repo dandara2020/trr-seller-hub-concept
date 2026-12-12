@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seller Hub – Balance</title>
+<script src="./dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#1E5B47}a:hover{color:#123B2E}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:12px 14px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #161616; background: #F6F4EF; min-height: 100vh">
+  <header style="background: #161616; color: #FFFFFF">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: space-between">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-weight: 700; font-size: 18px; letter-spacing: 0.04em">SELLER HUB</span>
+        <span style="font-size: 12px; color: #BDB8AE">Concept mockup · not affiliated with The RealReal</span>
+      </div>
+      <nav aria-label="Seller dashboard" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="Main.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Price check</a>
+        <a href="Items.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">My items</a>
+        <a href="Balance.dc.html" style="color: #161616; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 6px">Balance</a>
+        <a href="Support.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Agreements &amp; support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div>
+      <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B47">Every dollar, itemized</p>
+      <h1 style="margin: 0 0 10px; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Balance</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5B55; max-width: 720px">Every earning, fee and credit is listed here. We'll notify you before any fee is deducted.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 220px; background: #161616; color: #FFFFFF; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #BDB8AE">Available to withdraw</p>
+        <p style="margin: 4px 0 0; font-size: 30px; font-weight: 700">$173.10</p>
+      </div>
+      <div style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #5E5B55">Pending earnings</p>
+        <p style="margin: 4px 0 0; font-size: 30px; font-weight: 700">$129.80</p>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #5E5B55">Releases Dec 13 after the buyer return window</p>
+      </div>
+      <div style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #5E5B55">Site credit</p>
+        <p style="margin: 4px 0 0; font-size: 30px; font-weight: 700">$100.00</p>
+        <p style="margin: 2px 0 0; font-size: 12px; color: #A3470A; font-weight: 600">Expires Apr 11, 2027 · reminder set for Mar 28</p>
+      </div>
+    </div>
+
+    <section aria-label="Account checks" style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">Account checks</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div style="flex: 1 1 260px; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E5B47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Your charges match your terms.</strong> All 6 charges and credits reflect what we agreed with you, including a single return fee for items returned together.</span>
+        </div>
+        <div style="flex: 1 1 260px; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E5B47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span><strong>Promised credits issued.</strong> 1 of 1, with at least 6 months before expiry.</span>
+        </div>
+        <div style="flex: 1 1 260px; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3470A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><circle cx="12" cy="12" r="10"></circle></svg>
+          <span><strong>Return fees adjusted for you.</strong> As agreed, we removed 3 return request fees before they reached your balance, so your combined return was charged just once.</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">Earnings and fees</h2>
+      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px">
+        <table class="t" style="width: 100%; min-width: 860px; font-size: 14px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 10%; text-align: left; font-size: 12px; font-weight: 600; color: #5E5B55; background: #F6F4EF; border-bottom: 1px solid #E2DED5">Date</th>
+              <th scope="col" style="width: 38%; text-align: left; font-size: 12px; font-weight: 600; color: #5E5B55; background: #F6F4EF; border-bottom: 1px solid #E2DED5">Description</th>
+              <th scope="col" style="width: 28%; text-align: left; font-size: 12px; font-weight: 600; color: #5E5B55; background: #F6F4EF; border-bottom: 1px solid #E2DED5">Item</th>
+                            <th scope="col" style="width: 12%; text-align: left; font-size: 12px; font-weight: 600; color: #5E5B55; background: #F6F4EF; border-bottom: 1px solid #E2DED5">Status</th>
+              <th scope="col" style="width: 12%; text-align: right; font-size: 12px; font-weight: 600; color: #5E5B55; background: #F6F4EF; border-bottom: 1px solid #E2DED5">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-bottom: 1px solid #EEEBE4; color: #5E5B55">Nov 28</td>
+              <td style="border-bottom: 1px solid #EEEBE4"><div><strong style="font-weight: 600">Sale earnings</strong><div style="font-size: 12px; color: #5E5B55">Sold $236.00 (list $295, 20% markdown) × 55%</div><sc-if value="{{o1}}" hint-placeholder-val="{{ false }}"><p style="{{panel}}"><strong>How this amount was calculated:</strong> $295.00 list price − 20% markdown = $236.00 sale price. $236.00 × 55% earnings rate = $129.80.</p></sc-if></div></td>
+              <td style="border-bottom: 1px solid #EEEBE4">Alemais Sizzle Dress</td>
+                            <td style="border-bottom: 1px solid #EEEBE4"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #6B3A06">Pending</span></td>
+              <td style="border-bottom: 1px solid #EEEBE4; text-align: right; font-weight: 600; color: #1E5B47"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">+$129.80<button type="button" onClick="{{t1}}" aria-expanded="{{o1}}" aria-label="How this amount was calculated" style="{{ib}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div></td>
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #EEEBE4; color: #5E5B55">Nov 20</td>
+              <td style="border-bottom: 1px solid #EEEBE4"><div><strong style="font-weight: 600">Return shipping, 1 shipment</strong><div style="font-size: 12px; color: #5E5B55">You were notified Nov 17, before it was deducted</div><sc-if value="{{o2}}" hint-placeholder-val="{{ false }}"><p style="{{panel}}"><strong>How this amount was calculated:</strong> All 4 items came back in one package, so you pay shipping once under your return terms: 1 shipment × $14.80 = $14.80.</p></sc-if></div></td>
+              <td style="border-bottom: 1px solid #EEEBE4">4 returned items</td>
+                            <td style="border-bottom: 1px solid #EEEBE4"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #E6F0EC; color: #123B2E">Deducted</span></td>
+              <td style="border-bottom: 1px solid #EEEBE4; text-align: right; font-weight: 600; color: #A3470A"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">−$14.80<button type="button" onClick="{{t2}}" aria-expanded="{{o2}}" aria-label="How this amount was calculated" style="{{ib}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div></td>
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #EEEBE4; color: #5E5B55">Nov 20</td>
+              <td style="border-bottom: 1px solid #EEEBE4"><div><strong style="font-weight: 600">Return request fees, 3 items</strong><div style="font-size: 12px; color: #5E5B55">Waived under your agreement: one fee for the whole return</div><sc-if value="{{o3}}" hint-placeholder-val="{{ false }}"><p style="{{panel}}"><strong>How this amount was calculated:</strong> 3 items × $20 return request fee = $60.00. All 3 are waived because items returned together pay one fee: $60.00 − $60.00 = $0.00.</p></sc-if></div></td>
+              <td style="border-bottom: 1px solid #EEEBE4">RtA leather pants, RtA silk blouse, Carrie Forbes slides</td>
+                            <td style="border-bottom: 1px solid #EEEBE4"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #E8EEF8; color: #1D3A6B">Waived</span></td>
+              <td style="border-bottom: 1px solid #EEEBE4; text-align: right; font-weight: 600; color: #5E5B55"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">$0.00<button type="button" onClick="{{t3}}" aria-expanded="{{o3}}" aria-label="How this amount was calculated" style="{{ib}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div></td>
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #EEEBE4; color: #5E5B55">Nov 20</td>
+              <td style="border-bottom: 1px solid #EEEBE4"><div><strong style="font-weight: 600">Return request fee, 1 of 4</strong><div style="font-size: 12px; color: #5E5B55">$20 per item within 365 days, per return policy</div><sc-if value="{{o4}}" hint-placeholder-val="{{ false }}"><p style="{{panel}}"><strong>How this amount was calculated:</strong> 1 return request fee × $20 = $20.00. This one fee covers all 4 items you asked back together on Nov 20.</p></sc-if></div></td>
+              <td style="border-bottom: 1px solid #EEEBE4">RtA denim jacket</td>
+                            <td style="border-bottom: 1px solid #EEEBE4"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #E6F0EC; color: #123B2E">Deducted</span></td>
+              <td style="border-bottom: 1px solid #EEEBE4; text-align: right; font-weight: 600; color: #A3470A"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">−$20.00<button type="button" onClick="{{t4}}" aria-expanded="{{o4}}" aria-label="How this amount was calculated" style="{{ib}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div></td>
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #EEEBE4; color: #5E5B55">Nov 18</td>
+              <td style="border-bottom: 1px solid #EEEBE4"><div><strong style="font-weight: 600">Sale earnings</strong><div style="font-size: 12px; color: #5E5B55">Sold $346.50 (list $495, 30% markdown) × 60%</div><sc-if value="{{o5}}" hint-placeholder-val="{{ false }}"><p style="{{panel}}"><strong>How this amount was calculated:</strong> $495.00 list price − 30% markdown = $346.50 sale price. $346.50 × 60% earnings rate = $207.90.</p></sc-if></div></td>
+              <td style="border-bottom: 1px solid #EEEBE4">Emme Parsons Laurie Sandals</td>
+                            <td style="border-bottom: 1px solid #EEEBE4"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #E6F0EC; color: #123B2E">Paid</span></td>
+              <td style="border-bottom: 1px solid #EEEBE4; text-align: right; font-weight: 600; color: #1E5B47"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">+$207.90<button type="button" onClick="{{t5}}" aria-expanded="{{o5}}" aria-label="How this amount was calculated" style="{{ib}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div></td>
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #EEEBE4; color: #5E5B55">Oct 11</td>
+              <td style="border-bottom: 1px solid #EEEBE4"><div><strong style="font-weight: 600">First-time consignor credit</strong><div style="font-size: 12px; color: #5E5B55">Site credit · issued when first item was accepted · expires Apr 11, 2027</div><sc-if value="{{o6}}" hint-placeholder-val="{{ false }}"><p style="{{panel}}"><strong>How this amount was calculated:</strong> A set $100.00 first-time consignor credit, added once when your first item was accepted. It's paid as site credit, not cash.</p></sc-if></div></td>
+              <td style="border-bottom: 1px solid #EEEBE4">Account</td>
+                            <td style="border-bottom: 1px solid #EEEBE4"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #E6F0EC; color: #123B2E">Active</span></td>
+              <td style="border-bottom: 1px solid #EEEBE4; text-align: right; font-weight: 600; color: #1E5B47"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">+$100.00<button type="button" onClick="{{t6}}" aria-expanded="{{o6}}" aria-label="How this amount was calculated" style="{{ib}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></div></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" style="text-align: left; border-top: 2px solid #161616; font-weight: 700">Total</th>
+              <td style="border-top: 2px solid #161616"><br></td>
+              <td style="border-top: 2px solid #161616"><br></td>
+              <td style="border-top: 2px solid #161616"><br></td>
+              <td style="border-top: 2px solid #161616; text-align: right; font-weight: 700">$402.90</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #5E5B55">Question about a charge or credit? <a href="Support.dc.html" style="font-weight: 600">Open a case linked to it</a>. We attach it to your case, so you won't need to explain it again.</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: {} }; }
+  renderVals() {
+    const O = this.state.open;
+    const v = {
+      ib: 'flex: none; width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #5E5B55; border: 1px solid #D3CEC3; border-radius: 999px; cursor: pointer',
+      panel: 'margin: 8px 0 0; background: #F6F4EF; border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: #161616'
+    };
+    [1, 2, 3, 4, 5, 6].forEach((n) => {
+      v['o' + n] = !!O[n];
+      v['t' + n] = () => this.setState({ open: Object.assign({}, O, { [n]: !O[n] }) });
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

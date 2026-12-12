@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seller Hub – Price check</title>
+<script src="./dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#1E5B47}a:hover{color:#123B2E}
+input,select,textarea,button{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #161616; background: #F6F4EF; min-height: 100vh">
+  <header style="background: #161616; color: #FFFFFF">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: space-between">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-weight: 700; font-size: 18px; letter-spacing: 0.04em">SELLER HUB</span>
+        <span style="font-size: 12px; color: #BDB8AE">Concept mockup · not affiliated with The RealReal</span>
+      </div>
+      <nav aria-label="Seller dashboard" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="Main.dc.html" style="color: #161616; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 6px">Price check</a>
+        <a href="Items.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">My items</a>
+        <a href="Balance.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Balance</a>
+        <a href="Support.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Agreements &amp; support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px">
+      <div style="flex: 1 1 560px">
+        <h1 style="margin: 0 0 10px; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Price check</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5B55; max-width: 640px">Upload a photo or add a link and choose a condition for each item. You'll see an estimated resale value and what you'd take home before you commit to consigning.</p>
+      </div>
+      <div style="flex: 0 1 380px; background: #FFF4E5; border: 1px solid #F0D2A8; border-radius: 8px; padding: 12px 16px; font-size: 13px; line-height: 1.45; color: #6B3A06">
+        <strong>All pricing is illustrative.</strong> Estimates are for planning only and aren't an offer. The final list price is set after authentication and inspection, and you can approve it before it goes live.
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <!-- ITEMS COLUMN -->
+      <section aria-label="Items to price" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between">
+          <div>
+            <p style="margin: 0; font-size: 15px; font-weight: 700">Simulate a seller upload</p>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #5E5B55">Loads a sample consignment of 8 items, then uploads a photo and runs the condition check for each one.</p>
+          </div>
+          <button type="button" onClick="{{simulate}}" disabled="{{simRunning}}" style="{{simStyle}}">{{simLabel}}</button>
+        </div>
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+          <article style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+              <div style="flex: 3 1 260px; display: flex; flex-direction: column; gap: 6px">
+                <label for="name-{{it.id}}" style="font-size: 12px; font-weight: 600; color: #5E5B55">Item {{it.num}} · brand and item name</label>
+                <input id="name-{{it.id}}" value="{{it.name}}" onChange="{{it.onName}}" placeholder="e.g. Alemais Luis Shirt" style="height: 44px; padding: 0 12px; font-size: 16px; font-weight: 600; border: 1px solid #D3CEC3; border-radius: 6px; box-sizing: border-box">
+              </div>
+              <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 6px">
+                <label for="retail-{{it.id}}" style="font-size: 12px; font-weight: 600; color: #5E5B55">Original retail price ($)</label>
+                <input id="retail-{{it.id}}" value="{{it.retail}}" onChange="{{it.onRetail}}" inputmode="decimal" placeholder="[RETAIL]" style="height: 44px; padding: 0 12px; font-size: 16px; border: 1px solid #D3CEC3; border-radius: 6px; box-sizing: border-box">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <p style="margin: 0; font-size: 14px; font-weight: 600">1. Upload a photo or add a link to the item <span style="font-weight: 400; color: #5E5B55">(required for pricing)</span></p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+                <label style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid #161616; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  Upload photo
+                  <input type="file" accept="image/*" onChange="{{it.onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+                </label>
+                <span style="font-size: 13px; color: #5E5B55">or</span>
+                <div style="flex: 1 1 260px; display: flex; gap: 8px">
+                  <input aria-label="Link to the item" value="{{it.linkDraft}}" onChange="{{it.onLinkDraft}}" placeholder="Paste a link to the item (brand site, receipt, listing)" style="flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 12px; font-size: 14px; border: 1px solid #D3CEC3; border-radius: 6px; box-sizing: border-box">
+                  <button type="button" onClick="{{it.addLink}}" style="height: 44px; padding: 0 16px; background: #161616; color: #FFFFFF; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Add link</button>
+                </div>
+              </div>
+              <sc-if value="{{it.hasMedia}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{it.media}}" as="m" hint-placeholder-count="1">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; background: #E6F0EC; color: #123B2E; font-size: 13px; padding: 6px 10px; border-radius: 999px">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      {{m.label}}
+                    </span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <p style="margin: 0; font-size: 14px; font-weight: 600">2. Confirm the condition <span style="font-weight: 400; color: #5E5B55">(required · AI suggests one from your photo)</span></p>
+              <sc-if value="{{it.aiAnalyzing}}" hint-placeholder-val="{{ false }}">
+                <div style="background: #F1F4FB; border: 1px solid #CBD6EE; border-radius: 8px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #1D3A6B">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"></path></svg>
+                  Reviewing your photo against our past appraisals of similar items…
+                </div>
+              </sc-if>
+              <sc-if value="{{it.aiDone}}" hint-placeholder-val="{{ true }}">
+                <div style="background: #F1F4FB; border: 1px solid #CBD6EE; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
+                    <span style="display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; color: #1D3A6B">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+                      AI condition check: {{it.aiCond}}
+                    </span>
+                    <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FFFFFF; color: #1D3A6B">{{it.aiConf}} confidence</span>
+                  </div>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #161616">{{it.aiNotes}}</p>
+                  <p style="margin: 0; font-size: 12px; color: #3F4F6B">{{it.aiBasis}}</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{it.aiNone}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font-size: 13px; color: #5E5B55">Upload a photo or add a link and AI will suggest a condition. You can also choose one yourself.</p>
+              </sc-if>
+              <div role="group" aria-label="Condition" style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{it.conds}}" as="c" hint-placeholder-count="5">
+                  <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.selected}}" style="{{c.style}}">{{c.label}}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{it.hasCond}}" hint-placeholder-val="{{ true }}">
+                <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5E5B55"><strong style="color: #161616">{{it.cond}}:</strong> {{it.condDef}}</p>
+              </sc-if>
+              <sc-if value="{{it.overrode}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6B3A06">You chose {{it.cond}} instead of the AI suggestion ({{it.aiCond}}). Your estimate uses your choice, and the appraiser sees both.</p>
+              </sc-if>
+              <div style="display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.45; color: #5E5B55; border-top: 1px solid #EEEBE4; padding-top: 10px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                <span><strong style="color: #161616">We set the final listing condition at appraisal.</strong> If it differs from your selection, you'll see why and an updated estimate before anything is listed.</span>
+              </div>
+            </div>
+
+            <sc-if value="{{it.locked}}" hint-placeholder-val="{{ false }}">
+              <div style="background: #EFECE5; border: 1px dashed #C9C3B6; border-radius: 8px; padding: 20px; display: flex; gap: 14px; align-items: center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E5B55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <div>
+                  <p style="margin: 0 0 2px; font-size: 14px; font-weight: 600">Pricing hidden</p>
+                  <p style="margin: 0; font-size: 13px; color: #5E5B55">{{it.lockMsg}}</p>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{it.unlocked}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-wrap: wrap; gap: 20px">
+                <div style="flex: 1 1 260px; background: #F6F4EF; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+                  <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5B55">Average resale value</p>
+                  <p style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.01em">{{it.listStr}}</p>
+                  <p style="margin: 0; font-size: 13px; color: #5E5B55">Range of similar items {{it.rangeStr}}</p>
+                </div>
+              </div>
+            </sc-if>
+
+            <section aria-label="Fee and payout calculator" style="border: 1px solid #E2DED5; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px">
+                <p style="margin: 0; font-size: 15px; font-weight: 700">Fee and payout calculator</p>
+                <span style="font-size: 12px; color: #5E5B55">Based on our current seller terms</span>
+              </div>
+              <div style="display: flex; flex-direction: column">
+                <sc-for list="{{it.fees}}" as="f" hint-placeholder-count="6">
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid #EEEBE4">
+                    <div style="flex: 1 1 280px; min-width: 0">
+                      <p style="margin: 0; font-size: 14px; font-weight: 600">{{f.name}}</p>
+                      <p style="margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: #5E5B55">{{f.note}}</p>
+                    </div>
+                    <span style="{{f.amtStyle}}">{{f.amt}}</span>
+                    <sc-if value="{{f.toggle}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{f.flip}}" aria-pressed="{{f.on}}" aria-label="{{f.aria}}" style="{{f.btnStyle}}">{{f.btn}}</button></sc-if>
+                    <sc-if value="{{f.fixed}}" hint-placeholder-val="{{ false }}"><span style="{{f.fixedStyle}}">{{f.fixedLabel}}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{it.unlocked}}" hint-placeholder-val="{{ true }}">
+                <div style="border-top: 1px solid #E2DED5; padding-top: 10px; display: flex; flex-direction: column; gap: 6px">
+                  <sc-for list="{{it.lines}}" as="l" hint-placeholder-count="4">
+                    <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px">
+                      <span style="color: #5E5B55">{{l.label}}</span>
+                      <span style="{{l.style}}">{{l.amt}}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{it.locked}}" hint-placeholder-val="{{ false }}">
+                <div style="border-top: 1px solid #E2DED5; padding-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px">
+                  <span style="color: #5E5B55">Fees and credits so far (before earnings)</span>
+                  <span style="{{it.feeNetStyle}}">{{it.feeNet}}</span>
+                  <span style="flex: 1 1 100%; font-size: 12px; color: #5E5B55">Earnings and your full estimated payout appear once a photo or link and a condition are added.</span>
+                </div>
+              </sc-if>
+            </section>
+
+            <div style="border-top: 2px solid #161616; padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+              <div>
+                <p style="margin: 0; font-size: 15px; font-weight: 700">Final estimated payout</p>
+                <p style="margin: 2px 0 0; font-size: 12px; color: #5E5B55">{{it.payoutNote}}</p>
+              </div>
+              <span style="{{it.payoutStyle}}">{{it.payoutStr}}</span>
+            </div>
+          </article>
+        </sc-for>
+
+        <button type="button" onClick="{{addItem}}" style="height: 52px; border: 1px dashed #8C877C; background: transparent; border-radius: 10px; font-size: 15px; font-weight: 600; color: #161616; cursor: pointer">+ Add another item</button>
+
+        <div style="background: #161616; color: #FFFFFF; border-radius: 10px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+          <div>
+            <p style="margin: 0; font-size: 13px; color: #BDB8AE">Estimated total payout ({{pricedCount}} of {{itemCount}} items priced)</p>
+            <p style="margin: 4px 0 0; font-size: 28px; font-weight: 700">{{totalStr}}</p>
+            <sc-if value="{{hasCredit}}" hint-placeholder-val="{{ true }}"><p style="margin: 2px 0 0; font-size: 12px; color: #BDB8AE">Includes {{creditStr}} paid as site credit, not cash</p></sc-if>
+          </div>
+          <a href="Items.dc.html" style="background: #FFFFFF; color: #161616; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 6px">Schedule pickup for priced items</a>
+        </div>
+      </section>
+
+      <!-- SIDE COLUMN -->
+      <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">How average resale value is calculated</h2>
+          <ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px">
+            <li><strong>Start from retail.</strong> The original price for the item, from your link or the brand's catalog.</li>
+            <li><strong>Apply a condition factor.</strong> Items with tags hold more value than worn ones.</li>
+            <li><strong>Check against real sales.</strong> Recent sold prices for the same brand and category set the range of similar items.</li>
+            <li><strong>Apply your earnings rate.</strong> You earn a share of the final sale price. The share rises with price: 20% under $100, 30% at $100–149, 45% at $150–199, 55% at $200–299, 60% at $300–749.</li>
+          </ol>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5E5B55">We set any markdowns. A markdown lowers the sale price and can move an item into a lower earnings rate.</p>
+          <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6B3A06; background: #FFF4E5; border-radius: 6px; padding: 10px 12px"><strong>Disclaimer:</strong> All pricing shown is illustrative. Factors, rates, fees and credits are examples based on publicly listed seller terms and can change. They are not a quote or a guarantee of sale.</p>
+        </section>
+
+        <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">Share details from your appointment</h2>
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5E5B55">Tell us about any offers, credits or terms shared with you during your appointment, over the phone or at pickup. We'll confirm each one in writing and add it to your account for your records.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px">
+              <label for="rep" style="font-size: 12px; font-weight: 600; color: #5E5B55">Representative</label>
+              <input id="rep" value="{{repName}}" onChange="{{onRep}}" placeholder="Name if known" style="height: 44px; padding: 0 10px; font-size: 14px; border: 1px solid #D3CEC3; border-radius: 6px; box-sizing: border-box">
+            </div>
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px">
+              <label for="chan" style="font-size: 12px; font-weight: 600; color: #5E5B55">Where</label>
+              <select id="chan" value="{{channel}}" onChange="{{onChannel}}" style="height: 44px; padding: 0 8px; font-size: 14px; border: 1px solid #D3CEC3; border-radius: 6px; background: #FFFFFF">
+                <option>In-home appointment</option>
+                <option>Phone call</option>
+                <option>Virtual appointment</option>
+                <option>Pickup driver</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <label for="offer" style="font-size: 12px; font-weight: 600; color: #5E5B55">What were you told or offered?</label>
+            <textarea id="offer" value="{{offerText}}" onChange="{{onOffer}}" rows="4" placeholder="e.g. If I don't like a price I can request items back together and pay only one return fee." style="padding: 10px; font-size: 14px; line-height: 1.45; border: 1px solid #D3CEC3; border-radius: 6px; resize: vertical"></textarea>
+          </div>
+          <button type="button" onClick="{{submitOffer}}" style="height: 44px; background: #1E5B47; color: #FFFFFF; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Submit for written confirmation</button>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{offers}}" as="o" hint-placeholder-count="2">
+              <div style="border: 1px solid #E2DED5; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+                  <span style="font-size: 12px; color: #5E5B55">{{o.meta}}</span>
+                  <span style="{{o.badgeStyle}}">{{o.status}}</span>
+                </div>
+                <p style="margin: 0; font-size: 13px; line-height: 1.45">{{o.text}}</p>
+              </div>
+            </sc-for>
+          </div>
+          <a href="Support.dc.html" style="font-size: 13px; font-weight: 600">See all agreements on your account →</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      nextId: 4,
+      items: [
+        { id: 1, name: 'Alemais Luis Shirt', retail: '795', photo: '', link: 'alemais.com/products/luis-shirt', linkDraft: '', cond: 'Pristine', aiStatus: 'done', ai: { cond: 'Pristine', conf: '91%', notes: 'Product photos from your link show tags attached and no signs of wear.', basis: 'Compared with 1,240 of our past appraisals of similar Alemais tops.' }, md: 0, siteCredit: false, checkFee: false, newCredit: true, returnBack: false, returnShip: true },
+        { id: 2, name: 'RtA suede jacket', retail: '1195', photo: '', link: '', linkDraft: '', cond: '', md: 0, siteCredit: false, checkFee: false, newCredit: false, returnBack: false, returnShip: true },
+        { id: 3, name: 'Ganni sandals', retail: '425', photo: 'ganni-sandals.jpg', link: '', linkDraft: '', cond: 'Excellent', aiStatus: 'done', ai: { cond: 'Excellent', conf: '78%', notes: 'No visible wear on soles or straps. Tags and box are not visible in the photo. If they are included, Pristine may fit better.', basis: 'Compared with 410 of our past appraisals of Ganni sandals.' }, md: 0, siteCredit: false, checkFee: false, newCredit: false, returnBack: false, returnShip: true }
+      ],
+      repName: '', channel: 'In-home appointment', offerText: '',
+      offers: [
+        { meta: 'In-home appointment · Oct 2', text: 'I can request several items back at once and pay one return fee. I will get a $100 first-time consignor credit.', status: 'Confirmed in writing', ok: true }
+      ]
+    };
+  }
+  money(n) {
+    const s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '−$' : '$') + s;
+  }
+  upd(id, patch) {
+    this.setState({ items: this.state.items.map((x) => (x.id === id ? Object.assign({}, x, patch) : x)) });
+  }
+  renderVals() {
+    const CONDS = [
+      { k: 'Pristine', f: 0.45, d: 'No signs of wear and tags are attached.' },
+      { k: 'Excellent', f: 0.38, d: 'Perfect condition, but tags are not attached.' },
+      { k: 'Very Good', f: 0.30, d: 'Minor signs of wear, like light scuffing to soles, small snags or slightly worn corners.' },
+      { k: 'Good', f: 0.22, d: 'More visible wear, like fading, stains, snags, moderate scuffing or worn corners.' },
+      { k: 'Fair', f: 0.14, d: 'Heavy wear.' }
+    ];
+    const MDS = [0, 0.1, 0.2, 0.3];
+    const rate = (p) => (p < 100 ? 0.2 : p < 150 ? 0.3 : p < 200 ? 0.45 : p < 300 ? 0.55 : 0.6);
+    const pill = (on) => 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; ' +
+      (on ? 'background: #161616; color: #FFFFFF; border: 1px solid #161616' : 'background: #FFFFFF; color: #161616; border: 1px solid #C9C3B6');
+    const pos = 'font-weight: 600; color: #161616';
+    const neg = 'font-weight: 600; color: #A3470A';
+    let total = 0, priced = 0, creditTotal = 0;
+    const items = this.state.items.map((x, i) => {
+      const retail = parseFloat(String(x.retail).replace(/[^0-9.]/g, '')) || 0;
+      const media = [];
+      if (x.photo) media.push({ label: 'Photo: ' + x.photo });
+      if (x.link) media.push({ label: 'Link: ' + x.link });
+      const hasMedia = media.length > 0;
+      const c = CONDS.find((k) => k.k === x.cond);
+      let lockMsg = '';
+      if (!hasMedia && !c) lockMsg = 'Upload a photo or add a link, then choose a condition, to see the estimated value and payout.';
+      else if (!hasMedia) lockMsg = 'Upload a photo or add a link to see the estimated value and payout.';
+      else if (!c) lockMsg = 'Choose a condition to see the estimated value and payout.';
+      else if (!retail) lockMsg = 'Enter the original retail price to see the estimate.';
+      const unlocked = !lockMsg;
+      const v = { id: x.id, num: i + 1, name: x.name, retail: x.retail, linkDraft: x.linkDraft, media, hasMedia, hasCond: !!c, cond: x.cond, condDef: c ? c.d : '', locked: !unlocked, unlocked, lockMsg };
+      v.onName = (e) => this.upd(x.id, { name: e.target.value });
+      v.onRetail = (e) => this.upd(x.id, { retail: e.target.value });
+      const runAi = (patch) => {
+        this.upd(x.id, Object.assign({}, patch, { aiStatus: 'analyzing' }));
+        setTimeout(() => {
+          const cur = this.state.items.find((y) => y.id === x.id);
+          if (!cur) return;
+          const ai = { cond: 'Very Good', conf: '72%', notes: 'Light wear visible at the edges in your photo. Add close-ups of soles, corners or labels for a more confident check.', basis: 'Compared with 860 of our past appraisals of similar items in this category.' };
+          this.upd(x.id, Object.assign({ aiStatus: 'done', ai }, cur.condManual ? {} : { cond: ai.cond }));
+        }, 1600);
+      };
+      v.onFile = (e) => { const f = e.target.files && e.target.files[0]; if (f) runAi({ photo: f.name }); };
+      v.onLinkDraft = (e) => this.upd(x.id, { linkDraft: e.target.value });
+      v.addLink = () => { if (x.linkDraft.trim()) runAi({ link: x.linkDraft.trim(), linkDraft: '' }); };
+      const ai = x.aiStatus === 'done' ? x.ai : null;
+      v.aiAnalyzing = x.aiStatus === 'analyzing';
+      v.aiDone = !!ai;
+      v.aiNone = !hasMedia && !v.aiAnalyzing;
+      v.aiCond = ai ? ai.cond : '';
+      v.aiConf = ai ? ai.conf : '';
+      v.aiNotes = ai ? ai.notes : '';
+      v.aiBasis = ai ? ai.basis : '';
+      v.overrode = !!(ai && c && x.cond !== ai.cond);
+      v.conds = CONDS.map((k) => ({ label: k.k + (ai && ai.cond === k.k ? ' · AI pick' : ''), selected: k.k === x.cond, style: pill(k.k === x.cond), pick: () => this.upd(x.id, { cond: k.k, condManual: true }) }));
+      v.mds = MDS.map((m) => ({ label: m === 0 ? 'None' : Math.round(m * 100) + '% off', selected: m === x.md, style: pill(m === x.md), pick: () => this.upd(x.id, { md: m }) }));
+      const FEES = [
+        { key: 'siteCredit', name: 'Site credit payout bonus', note: 'Take your earnings as site credit instead of cash.', amt: '+5% of earnings', plus: true },
+        { key: 'bankDeposit', name: 'Bank deposit', note: 'Earnings paid straight to your bank account.', amt: '$0.00', plus: true },
+        { key: 'newCredit', name: 'First-time consignor credit (paid as site credit)', note: 'Paid as $100 site credit, not cash, for a first consignment. Applied automatically once per account. Has an expiry date.', amt: '+$100.00', plus: true, fixed: true },
+        { key: 'returnBack', name: 'Return request fee', note: 'If you request the item back within 365 days. $100 for home, art or oversized items. Free after 365 days.', amt: '−$20.00', plus: false },
+        { key: 'returnShip', name: 'Return shipping', note: 'May apply to returns within 365 days. Final amount confirmed at return.', amt: '−$15.00 est.', plus: false },
+        { key: 'unsellable', name: 'Shipping for an unsellable item', note: 'Deducted if the item is off the Designer Directory or not in sellable condition. Final amount confirmed when the item is sent back.', amt: '−$15.00 est.', plus: false }
+      ];
+      v.fees = FEES.map((f) => {
+        const on = !!x[f.key];
+        return {
+          name: f.name, note: f.note, amt: f.amt, on,
+          toggle: !f.fixed, fixed: !!f.fixed,
+          fixedLabel: on ? 'Applied automatically' : 'Applied to your first item',
+          fixedStyle: 'flex: none; width: 96px; font-size: 12px; line-height: 1.3; font-weight: 600; color: #5E5B55; text-align: center',
+          amtStyle: 'flex: none; min-width: 120px; text-align: right; font-size: 14px; font-weight: 700; color: ' + (f.plus ? '#1E5B47' : '#A3470A') + (on ? '' : '; opacity: 0.55'),
+          btn: on ? 'Remove' : (f.plus ? '+ Add' : '− Add'),
+          aria: (on ? 'Remove ' : 'Add ') + f.name,
+          btnStyle: 'flex: none; min-width: 96px; height: 40px; padding: 0 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #161616; color: #FFFFFF; border: 1px solid #161616' : 'background: #FFFFFF; color: #161616; border: 1px solid #C9C3B6'),
+          flip: () => this.upd(x.id, { [f.key]: !on })
+        };
+      });
+      let feeNet = 0;
+      if (x.newCredit) feeNet += 100;
+      if (x.returnBack) feeNet -= 20;
+      if (x.returnBack && x.returnShip) feeNet -= 15;
+      if (x.unsellable) feeNet -= 15;
+      v.feeNet = (feeNet > 0 ? '+' : '') + this.money(feeNet);
+      v.feeNetStyle = 'font-weight: 700; color: ' + (feeNet < 0 ? '#A3470A' : '#1E5B47');
+      if (unlocked) {
+        const list = Math.round(retail * c.f);
+        const sale = list * (1 - x.md);
+        const r = rate(sale);
+        const earn = sale * r;
+        const lines = [];
+        let pay = 0;
+        if (!x.returnBack && !x.unsellable) {
+          lines.push({ label: 'Est. sale price (' + this.money(list) + (x.md ? ' − ' + Math.round(x.md * 100) + '%' : '') + ')', amt: this.money(sale), style: pos });
+          lines.push({ label: 'Your earnings rate at this price', amt: Math.round(r * 100) + '%', style: pos });
+          lines.push({ label: 'Earnings', amt: this.money(earn), style: pos });
+          pay = earn;
+          if (x.siteCredit) { lines.push({ label: 'Site credit bonus (+5%)', amt: '+' + this.money(earn * 0.05), style: pos }); pay += earn * 0.05; }
+          if (x.bankDeposit && !x.siteCredit) { lines.push({ label: 'Bank deposit fee', amt: this.money(0), style: pos }); }
+        } else {
+          lines.push({ label: x.unsellable ? 'Item not accepted, no sale' : 'Item requested back, no sale', amt: this.money(0), style: pos });
+          if (x.returnBack) { lines.push({ label: 'Return request fee', amt: this.money(-20), style: neg }); pay -= 20; }
+          if (x.returnBack && x.returnShip) { lines.push({ label: 'Return shipping (est.)', amt: this.money(-15), style: neg }); pay -= 15; }
+          if (x.unsellable) { lines.push({ label: 'Shipping for an unsellable item (est.)', amt: this.money(-15), style: neg }); pay -= 15; }
+        }
+        if (x.newCredit) { lines.push({ label: 'First-time consignor credit (site credit)', amt: '+' + this.money(100), style: pos }); pay += 100; }
+        v.lines = lines;
+        v.listStr = this.money(list);
+        v.rangeStr = this.money(Math.round(list * 0.85)) + '–' + this.money(Math.round(list * 1.15));
+        v.pctStr = Math.round(c.f * 100) + '%';
+        v.retailStr = this.money(retail);
+        v.factorStr = Math.round(c.f * 100) + '%';
+        v.payoutStr = this.money(pay);
+        v.payoutStyle = 'font-size: 28px; font-weight: 700; ' + (pay < 0 ? 'color: #A3470A' : 'color: #1E5B47');
+        v.payoutNote = x.returnBack ? 'You would pay this to get the item back.' : x.unsellable ? 'Deducted from your next payment if the item is not accepted.' : 'If it sells at the estimated price, after the selected fees and credits.';
+        if (x.newCredit) v.payoutNote += ' Includes $100 paid as site credit, not cash.';
+        if (x.newCredit) creditTotal += 100;
+        total += pay; priced += 1;
+      } else {
+        v.lines = []; v.listStr = ''; v.rangeStr = ''; v.pctStr = ''; v.retailStr = ''; v.factorStr = '';
+        v.payoutStr = '—';
+        v.payoutStyle = 'font-size: 28px; font-weight: 700; color: #8C877C';
+        v.payoutNote = 'Shown once a photo or link and a condition are added.';
+      }
+      return v;
+    });
+    const SIM = [
+      { name: 'RtA suede jacket', retail: '1195', photo: 'rta-suede-jacket.jpg', ai: { cond: 'Pristine', conf: '93%', notes: 'Tags attached and no signs of wear in your photo.', basis: 'Compared with 380 of our past appraisals of similar RtA outerwear.' } },
+      { name: 'RtA item 2', retail: '', photo: 'rta-item-2.jpg', ai: { cond: 'Pristine', conf: '90%', notes: 'Tags attached and no signs of wear in your photo.', basis: 'Compared with 520 of our past appraisals of similar RtA pieces.' } },
+      { name: 'RtA item 3', retail: '', photo: 'rta-item-3.jpg', ai: { cond: 'Pristine', conf: '89%', notes: 'Tags attached and no signs of wear in your photo.', basis: 'Compared with 520 of our past appraisals of similar RtA pieces.' } },
+      { name: 'Ganni sandals', retail: '425', photo: 'ganni-sandals.jpg', ai: { cond: 'Pristine', conf: '84%', notes: 'Unworn soles and original box visible in your photo.', basis: 'Compared with 410 of our past appraisals of Ganni sandals.' } },
+      { name: 'Alemais Sizzle Dress', retail: '735', photo: 'alemais-sizzle-dress.jpg', ai: { cond: 'Pristine', conf: '92%', notes: 'Tags attached and no signs of wear in your photo.', basis: 'Compared with 960 of our past appraisals of similar Alemais dresses.' } },
+      { name: 'Alemais Luis Shirt', retail: '795', photo: 'alemais-luis-shirt.jpg', ai: { cond: 'Pristine', conf: '91%', notes: 'Tags attached and no signs of wear in your photo.', basis: 'Compared with 1,240 of our past appraisals of similar Alemais tops.' } },
+      { name: 'Emme Parsons Laurie Sandals', retail: '595', photo: 'emme-parsons-laurie.jpg', ai: { cond: 'Pristine', conf: '86%', notes: 'Unworn soles and original box visible in your photo.', basis: 'Compared with 300 of our past appraisals of Emme Parsons sandals.' } },
+      { name: 'Carrie Forbes shoes', retail: '', photo: 'carrie-forbes-shoes.jpg', ai: { cond: 'Excellent', conf: '74%', notes: 'No visible wear, but tags and box are not visible in your photo. If they are included, Pristine may fit better.', basis: 'Compared with 150 of our past appraisals of Carrie Forbes shoes.' } }
+    ];
+    const simRunning = !!this.state.simRunning;
+    const simulate = () => {
+      if (this.state.simRunning) return;
+      const items = SIM.map((s, i) => ({ id: 100 + i, name: s.name, retail: s.retail, photo: '', link: '', linkDraft: '', cond: '', md: 0, siteCredit: false, newCredit: i === 0, returnBack: false, returnShip: true }));
+      this.setState({ items, nextId: 100 + SIM.length, simRunning: true, simStep: 0 });
+      SIM.forEach((s, i) => {
+        setTimeout(() => this.upd(100 + i, { photo: s.photo, aiStatus: 'analyzing' }), 300 + i * 1300);
+        setTimeout(() => {
+          this.upd(100 + i, { aiStatus: 'done', ai: s.ai, cond: s.ai.cond });
+          this.setState({ simStep: i + 1, simRunning: i < SIM.length - 1 });
+        }, 300 + i * 1300 + 1000);
+      });
+    };
+    const badgeOk = 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #E6F0EC; color: #123B2E';
+    const badgeWait = 'font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #6B3A06';
+    return {
+      simulate, simRunning,
+      simLabel: simRunning ? 'Uploading ' + (this.state.simStep || 0) + ' of ' + SIM.length + '…' : 'Simulate a seller upload',
+      simStyle: 'min-height: 44px; padding: 0 18px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 0; ' + (simRunning ? 'background: #8C877C; color: #FFFFFF; cursor: default' : 'background: #161616; color: #FFFFFF; cursor: pointer'),
+      items,
+      itemCount: items.length,
+      pricedCount: priced,
+      hasCredit: creditTotal > 0,
+      creditStr: this.money(creditTotal),
+      totalStr: this.money(total),
+      addItem: () => this.setState({ nextId: this.state.nextId + 1, items: this.state.items.concat([{ id: this.state.nextId, name: '', retail: '', photo: '', link: '', linkDraft: '', cond: '', md: 0, siteCredit: false, checkFee: false, newCredit: false, returnBack: false, returnShip: true }]) }),
+      repName: this.state.repName,
+      channel: this.state.channel,
+      offerText: this.state.offerText,
+      onRep: (e) => this.setState({ repName: e.target.value }),
+      onChannel: (e) => this.setState({ channel: e.target.value }),
+      onOffer: (e) => this.setState({ offerText: e.target.value }),
+      submitOffer: () => {
+        const t = this.state.offerText.trim();
+        if (!t) return;
+        const meta = this.state.channel + (this.state.repName ? ' · ' + this.state.repName : '') + ' · Today';
+        this.setState({ offerText: '', repName: '', offers: [{ meta, text: t, status: 'Awaiting confirmation', ok: false }].concat(this.state.offers) });
+      },
+      offers: this.state.offers.map((o) => Object.assign({}, o, { badgeStyle: o.ok ? badgeOk : badgeWait }))
+    };
+  }
+}
+</script>
+</body>
+</html>

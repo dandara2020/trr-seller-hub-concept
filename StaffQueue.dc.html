@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff console – Ops queue</title>
+<script src="./dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#1D3A6B}a:hover{color:#0F2342}
+input,button,textarea{font-family:inherit}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:11px 12px;vertical-align:top}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111827; background: #F3F4F6; min-height: 100vh">
+  <header style="background: #14233D; color: #FFFFFF">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: space-between">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-weight: 700; font-size: 18px; letter-spacing: 0.04em">STAFF CONSOLE</span>
+        <span style="font-size: 12px; color: #B7C3D9">Concept mockup · not affiliated with The RealReal</span>
+      </div>
+      <nav aria-label="Staff console" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="StaffQueue.dc.html" style="color: #14233D; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 6px">Seller ops queue</a>
+        <a href="StaffAccount.dc.html" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 6px">Seller accounts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div>
+        <h1 style="margin: 0 0 6px; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Seller ops queue</h1>
+        <p style="margin: 0; font-size: 15px; color: #4B5563">Seller commitments, pricing decisions, billing conflicts and support deadlines in one place.</p>
+      </div>
+      <span style="font-size: 13px; color: #4B5563">Signed in as Jordan P. · Seller Experience · Fri, Dec 11</span>
+    </div>
+
+    <section aria-label="Seller-reported terms needing review" style="background: #B45309; color: #FFFFFF; border-radius: 12px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+      <div style="display: flex; gap: 16px; align-items: flex-start; flex: 1 1 520px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="12" y1="7" x2="12" y2="11"></line><line x1="12" y1="14" x2="12.01" y2="14"></line></svg>
+        <div>
+          <p style="margin: 0 0 4px; font-size: 24px; font-weight: 700">{{openTerms}} seller-reported terms need review</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #FFF1DE">Sellers logged these from the Seller Hub "Share details from your appointment" box. Until each one is confirmed or rejected, billing holds any related charge. Oldest has waited {{oldest}}, against a 24-hour target.</p>
+        </div>
+      </div>
+      <a href="#terms" style="display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #7C2D12; text-decoration: none; font-size: 17px; font-weight: 700; padding: 16px 26px; border-radius: 8px">
+        Review seller-reported terms
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a href="#terms" style="flex: 1 1 220px; text-decoration: none; color: #111827; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px">
+        <span style="display: block; font-size: 13px; color: #4B5563">Seller-reported terms</span>
+        <span style="display: block; margin-top: 4px; font-size: 28px; font-weight: 700; color: #B45309">{{openTerms}}</span>
+        <span style="display: block; font-size: 12px; color: #4B5563">None past 24 h target</span>
+      </a>
+      <a href="#billing" style="flex: 1 1 220px; text-decoration: none; color: #111827; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px">
+        <span style="display: block; font-size: 13px; color: #4B5563">Billing conflicts</span>
+        <span style="display: block; margin-top: 4px; font-size: 28px; font-weight: 700; color: #B91C1C">1</span>
+        <span style="display: block; font-size: 12px; color: #4B5563">Promised credit overdue</span>
+      </a>
+      <a href="#pricing" style="flex: 1 1 220px; text-decoration: none; color: #111827; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px">
+        <span style="display: block; font-size: 13px; color: #4B5563">Prices awaiting seller</span>
+        <span style="display: block; margin-top: 4px; font-size: 28px; font-weight: 700">4</span>
+        <span style="display: block; font-size: 12px; color: #4B5563">2 due within 72 hours</span>
+      </a>
+      <a href="#cases" style="flex: 1 1 220px; text-decoration: none; color: #111827; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px 18px">
+        <span style="display: block; font-size: 13px; color: #4B5563">Cases past reply-by</span>
+        <span style="display: block; margin-top: 4px; font-size: 28px; font-weight: 700; color: #B91C1C">2</span>
+        <span style="display: block; font-size: 12px; color: #4B5563">Escalated to supervisors</span>
+      </a>
+    </div>
+
+    <section id="terms" aria-label="Terms review queue" style="display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 700">Seller-reported terms</h2>
+        <span style="font-size: 13px; color: #4B5563">Oldest first · confirming creates an agreement billing must honor</span>
+      </div>
+      <sc-for list="{{terms}}" as="t" hint-placeholder-count="4">
+        <article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline">
+              <span style="font-size: 16px; font-weight: 700">{{t.seller}}</span>
+              <a href="StaffAccount.dc.html" style="font-size: 13px; font-weight: 600">{{t.sellerId}}</a>
+              <span style="font-size: 13px; color: #4B5563">{{t.meta}}</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <span style="{{t.waitStyle}}">Waiting {{t.wait}}</span>
+              <span style="{{t.badge}}">{{t.status}}</span>
+            </div>
+          </div>
+          <blockquote style="margin: 0; background: #F9FAFB; border-radius: 8px; padding: 14px 16px; font-size: 15px; line-height: 1.5">“{{t.text}}”</blockquote>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45">
+              <span style="font-weight: 600; color: #4B5563">Policy check</span>
+              <span style="{{t.checkStyle}}">{{t.check}}</span>
+            </div>
+            <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45">
+              <span style="font-weight: 600; color: #4B5563">Related charges and items</span>
+              <span>{{t.related}}</span>
+            </div>
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45">
+              <span style="font-weight: 600; color: #4B5563">Representative record</span>
+              <span>{{t.rep}}</span>
+            </div>
+          </div>
+          <sc-if value="{{t.open}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #E5E7EB; padding-top: 14px">
+              <button type="button" onClick="{{t.confirm}}" style="height: 44px; padding: 0 18px; background: #166534; color: #FFFFFF; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Confirm and apply to billing</button>
+              <button type="button" onClick="{{t.ask}}" style="height: 44px; padding: 0 18px; background: #FFFFFF; color: #111827; border: 1px solid #111827; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Ask the representative</button>
+              <button type="button" onClick="{{t.reject}}" style="height: 44px; padding: 0 18px; background: #FFFFFF; color: #B91C1C; border: 1px solid #B91C1C; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer">Reject with reason</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}">
+            <p style="{{t.outcomeStyle}}">{{t.outcome}}</p>
+          </sc-if>
+        </article>
+      </sc-for>
+    </section>
+
+    <section id="billing" aria-label="Billing conflicts" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Billing conflicts and missing credits</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <article style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #FCA5A5; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #B91C1C">Promised credit not issued</span>
+          <p style="margin: 0; font-size: 15px; font-weight: 700">$100 first-time consignor credit for Priya K.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4B5563">AG-214 confirmed Dec 2. First item accepted Dec 7, so the credit was due Dec 9. Now 2 days overdue.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a href="StaffAccount.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #111827; color: #FFFFFF; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600">Issue credit (6-month expiry)</a>
+            <a href="StaffAccount.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #111827; color: #111827; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600">Open account</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" aria-label="Pricing queue" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 700">Proposed prices awaiting seller decision</h2>
+        <span style="font-size: 13px; color: #4B5563">Sellers approve or decline. TRR sets the price.</span>
+      </div>
+      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px">
+        <table class="t" style="width: 100%; min-width: 980px; font-size: 14px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 13%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Seller</th>
+              <th scope="col" style="width: 19%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Item</th>
+              <th scope="col" style="width: 10%; text-align: right; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Proposed</th>
+              <th scope="col" style="width: 12%; text-align: right; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Seller's estimate</th>
+              
+              <th scope="col" style="width: 13%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Seller deadline</th>
+              
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-bottom: 1px solid #F0F1F3">Dana R.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div><strong style="font-weight: 600">RtA suede jacket</strong><div style="font-size: 12px; color: #4B5563">Pristine · retail $1,195</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right; font-weight: 600">$142.00</td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right; color: #4B5563">None</td>
+              
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 14, 12 pm</td>
+              
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #F0F1F3">Dana R.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div><strong style="font-weight: 600">Alemais Luis Shirt</strong><div style="font-size: 12px; color: #4B5563">Pristine · retail $795</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right; font-weight: 600">$335.00</td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right">$358.00</td>
+              
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 14, 5 pm</td>
+              
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #F0F1F3">Priya K.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div><strong style="font-weight: 600">Chanel Classic Flap</strong><div style="font-size: 12px; color: #4B5563">Very Good · retail $10,200</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right; font-weight: 600">$6,450.00</td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right">$6,800.00</td>
+              
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 16, 5 pm</td>
+              
+            </tr>
+            <tr>
+              <td style="border-bottom: 1px solid #F0F1F3">Marcus L.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div><strong style="font-weight: 600">Bottega Veneta Jodie</strong><div style="font-size: 12px; color: #4B5563">Excellent · retail $2,800</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right; font-weight: 600">$1,295.00</td>
+              <td style="border-bottom: 1px solid #F0F1F3; text-align: right">$1,064.00</td>
+              
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 18, 5 pm</td>
+              
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cases" aria-label="Support cases past reply-by" style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Support cases by reply-by time</h2>
+      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px">
+        <table class="t" style="width: 100%; min-width: 980px; font-size: 14px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 10%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Case</th>
+              <th scope="col" style="width: 12%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Seller</th>
+              <th scope="col" style="width: 28%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Topic and linked record</th>
+              <th scope="col" style="width: 14%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Reply by</th>
+              <th scope="col" style="width: 14%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Status</th>
+              <th scope="col" style="width: 22%; text-align: left; font-size: 12px; font-weight: 600; color: #4B5563; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">Owner / escalation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; font-weight: 600; border-bottom: 1px solid #F0F1F3">CS-2187</th>
+              <td style="border-bottom: 1px solid #F0F1F3">Priya K.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div>Credit not received<div style="font-size: 12px; color: #4B5563">Agreement AG-214</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 10, 5 pm</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FEE2E2; color: #991B1B">Overdue 24 h</span></td>
+              <td style="border-bottom: 1px solid #F0F1F3">Escalated to Sam W., billing supervisor</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; font-weight: 600; border-bottom: 1px solid #F0F1F3">CS-2209</th>
+              <td style="border-bottom: 1px solid #F0F1F3">Marcus L.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div>Item status after pickup<div style="font-size: 12px; color: #4B5563">Item: Bottega Veneta Jodie</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 11, 12 pm</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FEE2E2; color: #991B1B">Overdue 5 h</span></td>
+              <td style="border-bottom: 1px solid #F0F1F3">Escalated to Lee A., support supervisor</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; font-weight: 600; border-bottom: 1px solid #F0F1F3">CS-2214</th>
+              <td style="border-bottom: 1px solid #F0F1F3">Dana R.</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><div>Question about proposed price<div style="font-size: 12px; color: #4B5563">Item: RtA suede jacket</div></div></td>
+              <td style="border-bottom: 1px solid #F0F1F3">Dec 15, 5 pm</td>
+              <td style="border-bottom: 1px solid #F0F1F3"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E">Due in 4 days</span></td>
+              <td style="border-bottom: 1px solid #F0F1F3">Pricing specialist</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: {} };
+  }
+  renderVals() {
+    const badge = (bg, fg) => 'font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: ' + bg + '; color: ' + fg;
+    const base = [
+      { id: 'b', seller: 'Dana R.', sellerId: 'S-48213', meta: 'Phone call · Dec 10 · logged Dec 10, 10:05 pm', wait: '19 h', late: false,
+        text: 'The rep said my Alemais pieces would not be discounted more than 20% without asking me first.',
+        check: 'No standard term. Would be a per-seller markdown cap exception.', warn: true,
+        related: 'Alemais Luis Shirt (awaiting seller decision). No markdowns scheduled.',
+        rep: 'Unknown · call log shows 1 outbound call from Consignment team' },
+      { id: 'c', seller: 'Priya K.', sellerId: 'S-51907', meta: 'Virtual appointment · Dec 1 · logged Dec 11, 9:30 am', wait: '8 h', late: false,
+        text: 'I was told I would earn 70% on my Chanel bag because it is over $5,000.',
+        check: 'Higher than her current rate (60%). Check item commission rates for high-value handbags.', warn: true,
+        related: 'Chanel Classic Flap, proposed $6,450. Est. difference to seller: $645.',
+        rep: 'Ana G. · appointment notes mention "high-value item rate"' },
+      { id: 'd', seller: 'Marcus L.', sellerId: 'S-52244', meta: 'Pickup driver · Dec 9 · logged Dec 11, 3:40 pm', wait: '2 h', late: false,
+        text: 'The driver said I would get a $100 credit for my first consignment.',
+        check: 'Matches the active first-time consignor offer. Suggested: confirm.', warn: false,
+        related: 'First item accepted Dec 11. Credit due within 2 days.',
+        rep: 'Driver route 14 · offer is on the pickup script' }
+    ];
+    const D = this.state.done;
+    let openTerms = 0;
+    const terms = base.map((t) => {
+      const d = D[t.id];
+      if (!d) openTerms += 1;
+      let status = 'Needs review', b = badge('#FEF3C7', '#92400E'), outcome = '', outcomeStyle = '';
+      const box = (bg, fg) => 'margin: 0; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.45; background: ' + bg + '; color: ' + fg;
+      if (d === 'confirm') { status = 'Confirmed'; b = badge('#DCFCE7', '#166534'); outcome = 'Confirmed. Saved as a new agreement on the seller’s account and applied to billing. The seller sees it under Agreements & support.'; outcomeStyle = box('#DCFCE7', '#14532D'); }
+      if (d === 'ask') { status = 'Waiting on rep'; b = badge('#E0E7FF', '#1E3A8A'); outcome = 'Question sent to the representative, with a 24-hour reply-by. Related charges stay on hold. The seller sees “Being checked.”'; outcomeStyle = box('#E0E7FF', '#1E3A8A'); }
+      if (d === 'reject') { status = 'Rejected'; b = badge('#FEE2E2', '#991B1B'); outcome = 'Rejected. The seller gets the reason in writing and an option to open a case. Held charges are released for normal billing.'; outcomeStyle = box('#FEE2E2', '#7F1D1D'); }
+      const set = (v) => this.setState({ done: Object.assign({}, D, { [t.id]: v }) });
+      return {
+        seller: t.seller, sellerId: t.sellerId, meta: t.meta, wait: t.wait, text: t.text,
+        check: t.check, related: t.related, rep: t.rep,
+        checkStyle: t.warn ? 'color: #B45309; font-weight: 600' : 'color: #166534; font-weight: 600',
+        waitStyle: t.late && !d ? badge('#FEE2E2', '#991B1B') : badge('#F3F4F6', '#374151'),
+        status, badge: b, open: !d, done: !!d, outcome, outcomeStyle,
+        confirm: () => set('confirm'), ask: () => set('ask'), reject: () => set('reject')
+      };
+    });
+    return { terms, openTerms, oldest: '19 hours' };
+  }
+}
+</script>
+</body>
+</html>
